@@ -5,7 +5,7 @@ import {
   Mic, MicOff, PlayCircle, ShieldAlert, Flame, Ambulance, Siren, Navigation, Target, Clock
 } from 'lucide-react';
 
-const API_URL = 'http://localhost:5000/api';
+const API_URL = 'https://rapidresponse-backend.onrender.com/api';
 
 function App() {
   const [view, setView] = useState('guest'); // 'guest' or 'staff'
