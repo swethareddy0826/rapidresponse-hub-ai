@@ -3,6 +3,7 @@ from flask_cors import CORS
 from model.classifier import EmergencyClassifier
 import datetime
 import uuid
+import os
 
 app = Flask(__name__)
 # Allow CORS for all domains for hackathon MVP
@@ -63,5 +64,6 @@ def update_incident_status(incident_id):
             
     return jsonify({"error": "Incident not found"}), 404
 
-if __name__ == '__main__':
-    app.run(debug=True, port=5000)
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
